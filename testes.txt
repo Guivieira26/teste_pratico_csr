@@ -1,0 +1,34 @@
+*** TESTES REALIZADOS ***
+
+# Primeiro teste uma estrutura simples de laço de repetição
+x = 20
+while x >= 0:
+    print ("X vale = ",x)
+    x = x -1
+    # Primeiro erro identificado foi a falta de tratamento com o tab sendo 4 espaços. Tratado no index.html
+
+
+# Segundo teste abertura/escrita de arquivo e leitura de conteúdo
+with open("teste.txt", "w") as arquivo:
+    arquivo.write("Olá, este é um novo arquivo de teste.\n")
+    arquivo.write("Estamos testando a escrita de múltiplas linhas.\n")
+    # Primeiro teste sucesso com a criação de arquivos sem problemas inesperados
+# Outra aba para testar a escrita em um arquivo já existente, para verificar se o conteúdo é sobrescrito ou se é adicionado ao final do arquivo
+with open("teste.txt", "a") as arquivo:
+    arquivo.write("Deve ser inserido ao final do arquivo, sem apagar o conteúdo anterior.\n")
+    # Segundo teste sucesso, o conteúdo foi adicionado ao final do arquivo sem apagar o conteúdo anterior
+
+
+# Terceiro teste criação de Classes e objetos
+class Carro:
+    def __init__(self, marca, modelo, ano):
+        self.marca = marca
+        self.modelo = modelo
+        self.ano = ano
+carro1 = Carro("Toyota", "Corolla", 2020)
+print(f"Marca: {carro1.marca}, Modelo: {carro1.modelo}, Ano: {carro1.ano}")
+# Teste sucesso, a classe foi criada e o objeto foi instanciado corretamente, com os atributos acessados sem problemas
+
+# Apesar dos testes aqui terem sido simples pode haver uma situação onde dois usuários acessam e escrevem no mesmo arquivo ao mesmo tempo, o que pode causar um conflito. 
+# Para resolver isso, seria necessário implementar um sistema de bloqueio de arquivos (file locking) para garantir que apenas um processo possa escrever no arquivo por vez. 
+# Outra solução seria usar um banco de dados para armazenar os dados, o que é mais robusto e escalável do que usar arquivos de texto.

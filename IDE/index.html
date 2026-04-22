@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini IDE Python</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/codemirror.min.css">
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f4f4f9; }
+        .CodeMirror { border: 2px solid #2284c9; height: 300px; border-radius: 4px; }
+        button { margin-top: 15px; padding: 10px 25px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        #output { margin-top: 20px; background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 4px; min-height: 100px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <h2>Python Cloud Executor</h2>
+    <textarea id="code-editor">print("Hello World!")</textarea>
+    <button onclick="runCode()">Executar (Play)</button>
+    
+    <h3>Saída:</h3>
+    <div id="output">O resultado aparecerá aqui...</div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.12/mode/python/python.min.js"></script>
+    <script>
+        // Inicializa o editor
+        const editor = CodeMirror.fromTextArea(document.getElementById("code-editor"), {
+            mode: "python",
+            lineNumbers: true,
+            theme: "default"
+        });
+
+        async function runCode() {
+            const outputDiv = document.getElementById("output");
+            outputDiv.innerText = "Executando...";
+            
+            try {
+                // Normaliza indentação: converte TABs em 4 espaços
+                let code = editor.getValue().replace(/\t/g, "    ");
+                
+                const response = await fetch("http://localhost:6543/execute", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ code: code })
+                });
+                
+                const data = await response.json();
+                outputDiv.innerText = data.output || data.error || "Código executado sem retorno.";
+                if (data.error) outputDiv.style.color = "#ff8888";
+                else outputDiv.style.color = "#d4d4d4";
+                
+            } catch (error) {
+                outputDiv.innerText = "Erro ao conectar com o servidor.";
+            }
+        }
+    </script>
+</body>
+</html>
